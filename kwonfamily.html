@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>류을분 여사 생신기념 푸꾸옥 여행</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0a6b5e;--teal-mid:#1a9c87;--teal-light:#4dd4bc;
+  --sand:#f5ede0;--sand-dark:#e8d5bb;--gold:#d4a843;
+  --coral:#e8735a;--deep:#0d2b26;--white:#fefefe;--muted:#6b8f8a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:"Noto Sans KR",sans-serif;background:var(--sand);color:var(--deep);line-height:1.6;}
+
+/* COVER */
+.cover{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 64px;overflow:hidden;background:var(--deep);}
+.cover-bg{position:absolute;inset:0;background:linear-gradient(170deg,rgba(10,40,35,.1) 0%,rgba(10,40,35,.82) 60%,var(--deep) 100%),url("https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1600&q=75") center/cover no-repeat;}
+.cover-top{position:absolute;top:36px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 52px;}
+.cover-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.92);font-size:.68rem;letter-spacing:3px;text-transform:uppercase;padding:7px 18px;border-radius:40px;backdrop-filter:blur(10px);}
+.cover-date-box{text-align:right;}
+.cover-date{color:rgba(255,255,255,.65);font-size:.75rem;letter-spacing:1.5px;display:block;}
+.cover-content{position:relative;z-index:1;padding:0 52px;}
+.cover-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.cover-eyebrow::before,.cover-eyebrow::after{content:"";flex:0 0 36px;height:1px;background:var(--teal-light);opacity:.7;}
+.cover-eyebrow span{color:var(--teal-light);font-size:.7rem;letter-spacing:4px;text-transform:uppercase;white-space:nowrap;}
+.cover-title{font-family:"Playfair Display",serif;font-size:clamp(2.2rem,6vw,4.2rem);color:#fff;line-height:1.1;margin-bottom:10px;}
+.cover-title .accent{color:var(--teal-light);font-style:italic;}
+.cover-subtitle{font-size:.95rem;color:rgba(255,255,255,.6);margin-bottom:8px;letter-spacing:.5px;}
+.birthday-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#e8c060);color:#3a2800;font-size:.8rem;font-weight:700;padding:8px 20px;border-radius:24px;margin-bottom:44px;letter-spacing:.5px;}
+.cover-stats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.1);padding-top:30px;flex-wrap:wrap;}
+.s-item{flex:1;min-width:90px;border-right:1px solid rgba(255,255,255,.08);padding:0 24px 0 0;margin-right:24px;}
+.s-item:last-child{border-right:none;margin-right:0;}
+.s-num{font-size:1.9rem;font-weight:900;color:#fff;line-height:1;}
+.s-num span{font-size:.9rem;font-weight:400;}
+.s-lbl{font-size:.65rem;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+/* NAV */
+.nav{background:var(--deep);padding:12px 52px;display:flex;gap:7px;flex-wrap:wrap;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.06);}
+.np{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1);font-size:.68rem;padding:5px 13px;border-radius:18px;text-decoration:none;transition:all .2s;}
+.np:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+/* ROUTE */
+.route-wrap{background:var(--white);padding:54px 52px;}
+.r-inner{max-width:1060px;margin:0 auto;}
+.ey{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--teal-mid);margin-bottom:7px;}
+.ti{font-family:"Playfair Display",serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--deep);margin-bottom:32px;}
+.rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;}
+.rd{background:var(--sand);padding:16px 13px;border-top:3px solid transparent;transition:all .2s;}
+.rd:first-child{border-radius:12px 0 0 12px;}.rd:last-child{border-radius:0 12px 12px 0;}
+.rd:hover{background:var(--sand-dark);border-top-color:var(--teal-mid);}
+.rd-ic{font-size:1.3rem;margin-bottom:5px;}.rd-n{font-size:.61rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.rd-d{font-weight:700;font-size:.8rem;color:var(--deep);margin-bottom:3px;}.rd-c{font-size:.74rem;color:var(--teal);line-height:1.5;}
+
+/* DAY WRAPPER */
+.dw{background:var(--sand);padding:36px 0 56px;}
+.di{max-width:1060px;margin:0 auto;padding:0 52px;}
+
+/* DAY CARD */
+.dc{background:var(--white);border-radius:20px;overflow:hidden;margin-bottom:32px;box-shadow:0 2px 18px rgba(10,40,35,.06);}
+.dh{display:grid;grid-template-columns:86px 1fr;}
+.dn{background:var(--deep);padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.dn .dl{font-size:.56rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal-light);margin-bottom:2px;}
+.dn .dm{font-family:"Playfair Display",serif;font-size:2.6rem;color:#fff;line-height:1;}
+.dn .dw2{font-size:.58rem;color:rgba(255,255,255,.38);margin-top:2px;letter-spacing:1px;}
+.dt{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-mid) 100%);padding:22px 26px;display:flex;flex-direction:column;justify-content:center;}
+.dt .dd{font-size:.7rem;color:rgba(255,255,255,.62);margin-bottom:2px;}
+.dt .dc2{font-family:"Playfair Display",serif;font-size:1.38rem;color:#fff;}
+.dt .dth{font-size:.8rem;color:rgba(255,255,255,.72);margin-top:4px;}
+
+/* PHOTO */
+.pr{display:grid;height:180px;overflow:hidden;}
+.p3{grid-template-columns:repeat(3,1fr);}.p2{grid-template-columns:repeat(2,1fr);}
+.pr img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}.pr img:hover{transform:scale(1.04);}
+
+/* TIMELINE */
+.tlw{padding:26px 30px;}
+.tr{display:grid;grid-template-columns:76px 16px 1fr;gap:0 13px;align-items:stretch;}
+.ttc{text-align:right;padding-top:2px;padding-bottom:20px;}
+.tt{font-size:.66rem;font-weight:700;color:var(--teal);white-space:nowrap;}
+.tlc{display:flex;flex-direction:column;align-items:center;padding-bottom:20px;}
+.td{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--teal);background:var(--white);flex-shrink:0;margin-top:2px;z-index:1;}
+.td.f{background:var(--teal);}.td.m{border-color:var(--gold);}.td.mf{background:var(--gold);border-color:var(--gold);}.td.r{border-color:var(--coral);}
+.tvl{flex:1;width:2px;background:#e0eeea;margin-top:2px;}.tr:last-child .tvl{display:none;}
+.tc{padding-bottom:20px;}
+.tit{font-weight:700;font-size:.9rem;color:var(--deep);margin-bottom:3px;}
+.tdesc{font-size:.8rem;color:#555;line-height:1.65;}
+.note{background:#f0faf8;border-left:3px solid var(--teal-mid);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:6px;font-size:.77rem;color:#2a6b5e;line-height:1.6;}
+.note::before{content:"💡 ";}
+.warn{background:#fff8f0;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:6px;font-size:.77rem;color:#7a5020;line-height:1.6;}
+.warn::before{content:"⚠️ ";}
+.mtag{display:inline-flex;align-items:center;background:#fff8e8;border:1px solid #f0d080;color:#8a6010;font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:11px;margin-top:4px;}
+.lr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.lb{display:inline-flex;align-items:center;background:var(--deep);color:var(--teal-light);font-size:.67rem;padding:4px 10px;border-radius:10px;text-decoration:none;transition:all .2s;border:1px solid rgba(77,212,188,.18);}
+.lb:hover{background:var(--teal);color:#fff;}.lb::before{content:"→ ";}
+
+/* TIPS */
+.tips{background:var(--deep);border-radius:14px;padding:22px 26px;margin:20px 30px 0;}
+.tips h4{color:var(--teal-light);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;}
+.titem{display:flex;gap:8px;align-items:flex-start;}
+.tic{font-size:1.05rem;flex-shrink:0;margin-top:2px;}
+.ttx{font-size:.76rem;color:rgba(255,255,255,.72);line-height:1.6;}
+.ttx strong{color:#fff;}
+
+/* RESORT BOX */
+.rb{background:linear-gradient(135deg,#0a4a3a,#0d6b58);border-radius:14px;padding:22px 26px;margin:16px 0;}
+.rb h4{color:var(--teal-light);font-size:.77rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.rgrd{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px;}
+.rf{display:flex;gap:7px;align-items:flex-start;}
+.rfi{font-size:.95rem;flex-shrink:0;}
+.rft{font-size:.76rem;color:rgba(255,255,255,.78);line-height:1.5;}
+.rft strong{color:#fff;}
+.rev{background:rgba(255,255,255,.08);border-radius:9px;padding:10px 14px;margin-top:10px;font-size:.76rem;color:rgba(255,255,255,.78);font-style:italic;line-height:1.7;border-left:3px solid var(--teal-light);}
+.rev::before{content:"C ";}.rev::after{content:" D";}
+
+/* CANDIDATES */
+.cands{background:var(--sand);border-radius:13px;padding:14px 16px;margin-top:8px;}
+.cands h5{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:9px;}
+.cl{display:flex;flex-direction:column;gap:7px;}
+.ci{background:var(--white);border-radius:9px;padding:10px 13px;display:grid;grid-template-columns:20px 1fr;gap:0 10px;align-items:start;}
+.cn{width:20px;height:20px;background:var(--teal);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+.cname{font-weight:700;font-size:.84rem;color:var(--deep);margin-bottom:2px;}
+.cdesc{font-size:.74rem;color:#666;line-height:1.5;}
+.ctag{display:inline-block;background:var(--sand);border:1px solid var(--sand-dark);color:var(--muted);font-size:.62rem;padding:2px 7px;border-radius:7px;margin-top:3px;}
+
+/* ATTR BOX */
+.ab{background:#f4faff;border:1px solid #cce4f4;border-radius:11px;padding:13px 15px;margin-top:9px;}
+.ab h5{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#1a5a8a;margin-bottom:9px;}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;}
+.ai{display:flex;gap:6px;}
+.aii{flex-shrink:0;font-size:.88rem;}
+.ait{font-size:.75rem;color:#334;line-height:1.5;}
+.ait strong{color:#1a3a5c;}
+
+/* FULL SECTIONS */
+.fsec{padding:52px;}
+.fsec.white{background:var(--white);}
+.fsec.dark{background:var(--deep);}
+.fsec.sand{background:var(--sand);}
+.inn{max-width:1060px;margin:0 auto;}
+
+/* FOOD GRID */
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px;}
+.fc{background:var(--white);border-radius:15px;overflow:hidden;box-shadow:0 2px 12px rgba(10,40,35,.06);transition:transform .2s;}
+.fc:hover{transform:translateY(-3px);}
+.fim{height:125px;overflow:hidden;}.fim img{width:100%;height:100%;object-fit:cover;}
+.fi{padding:13px 15px;}
+.fd{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal-mid);margin-bottom:2px;}
+.fn{font-weight:700;font-size:.88rem;color:var(--deep);margin-bottom:4px;}
+.fdesc{font-size:.74rem;color:#666;line-height:1.5;}
+
+/* TRANSPORT */
+.trgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px;}
+.trc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:18px 16px;}
+.trci{font-size:1.7rem;margin-bottom:8px;}
+.trcn{color:var(--teal-light);font-weight:700;font-size:.88rem;margin-bottom:5px;}
+.trcd{font-size:.76rem;color:rgba(255,255,255,.72);line-height:1.6;}
+.trct{background:rgba(77,212,188,.1);border-radius:7px;padding:7px 9px;margin-top:7px;font-size:.72rem;color:rgba(255,255,255,.88);}
+
+/* CHECKLIST */
+.ccols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:28px;}
+.ccol h4{color:var(--teal-light);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;}
+.ccol ul{list-style:none;}
+.ccol li{color:rgba(255,255,255,.78);font-size:.78rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:6px;}
+.ccol li::before{content:"□";color:var(--teal-light);font-size:.82rem;flex-shrink:0;}
+.wb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:18px 20px;margin-bottom:24px;}
+.wb h4{color:var(--teal-light);font-size:.77rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.wbd{font-size:.8rem;color:rgba(255,255,255,.78);line-height:1.72;}
+
+footer{background:#060f0d;color:rgba(255,255,255,.28);text-align:center;padding:24px;font-size:.72rem;letter-spacing:.5px;}
+
+/* BIRTHDAY SPECIAL BANNER */
+.bday-banner{background:linear-gradient(135deg,#3a1a00,#6b3a00,#3a1a00);border-bottom:2px solid var(--gold);padding:14px 52px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+.bday-text{color:var(--gold);font-size:.85rem;font-weight:700;letter-spacing:1px;text-align:center;}
+.bday-hearts{font-size:1.1rem;}
+
+@media(max-width:768px){
+  .cover-content,.nav,.r-inner,.di,.fsec{padding-left:18px;padding-right:18px;}
+  .cover-top{padding:0 18px;}
+  .rgrid{grid-template-columns:repeat(2,1fr);}
+  .dh{grid-template-columns:70px 1fr;}
+  .dn .dm{font-size:2.1rem;}
+  .pr{height:120px;}
+  .tr{grid-template-columns:54px 13px 1fr;}
+  .tlw,.tips,.rb{padding:14px;margin-left:12px;margin-right:12px;}
+  .bday-banner{padding:14px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-top">
+    <div class="cover-badge">Family Travel Guide 2026</div>
+    <div class="cover-date-box">
+      <span class="cover-date">04.17 (목) — 04.21 (월)</span>
+      <span class="cover-date" style="margin-top:3px;">Vietnam · Phu Quoc</span>
+    </div>
+  </div>
+  <div class="cover-content">
+    <div class="cover-eyebrow"><span>Special Birthday Trip</span></div>
+    <div class="cover-title">류을분 여사<br><span class="accent">생신기념</span><br>푸꾸옥 여행</div>
+    <div class="birthday-badge">🎂 어머니의 특별한 생신을 축하드립니다 🎉</div>
+    <div class="cover-subtitle">온 가족이 함께하는 4박 5일 · 뉴월드 풀빌라 · 에메랄드 바다 🌴</div>
+    <div class="cover-stats">
+      <div class="s-item"><div class="s-num">4<span>박</span></div><div class="s-lbl">5일 여행</div></div>
+      <div class="s-item"><div class="s-num">뉴월드</div><div class="s-lbl">5성 풀빌라</div></div>
+      <div class="s-item"><div class="s-num">썬셋</div><div class="s-lbl">DAY 1 저녁</div></div>
+      <div class="s-item"><div class="s-num">사파리</div><div class="s-lbl">DAY 2 북부</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BIRTHDAY BANNER -->
+<div class="bday-banner">
+  <span class="bday-hearts">🎂</span>
+  <span class="bday-text">류을분 여사님 생신을 온 가족이 함께 푸꾸옥에서 축하드립니다 💛</span>
+  <span class="bday-hearts">🌺</span>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="np" href="#route">📍 루트</a>
+  <a class="np" href="#day1">DAY 1</a>
+  <a class="np" href="#day2">DAY 2</a>
+  <a class="np" href="#day3">DAY 3</a>
+  <a class="np" href="#day4">DAY 4</a>
+  <a class="np" href="#food">🍽 맛집</a>
+  <a class="np" href="#resort">🏨 리조트</a>
+  <a class="np" href="#transport">🚗 이동·배달</a>
+  <a class="np" href="#checklist">✅ 체크리스트</a>
+</nav>
+
+<!-- ROUTE -->
+<div class="route-wrap" id="route">
+  <div class="r-inner">
+    <div class="ey">Itinerary Overview</div>
+    <div class="ti">5일 여행 한눈에 보기</div>
+    <div class="rgrid">
+      <div class="rd"><div class="rd-ic">✈️</div><div class="rd-n">DAY 1 · 4/17 목</div><div class="rd-d">인천 → 푸꾸옥</div><div class="rd-c">리조트 체크인<br>썬셋타운 저녁<br>키스오브더씨</div></div>
+      <div class="rd"><div class="rd-ic">🦒</div><div class="rd-n">DAY 2 · 4/18 금</div><div class="rd-d">북부 원데이투어</div><div class="rd-c">빈펄 사파리<br>주키퍼 체험<br>그랜드월드 분수쇼</div></div>
+      <div class="rd"><div class="rd-ic">🏖️</div><div class="rd-n">DAY 3 · 4/19 토</div><div class="rd-d">리조트 힐링</div><div class="rd-c">워터파크·수영·카약<br>마사지<br>킹콩마트 쇼핑</div></div>
+      <div class="rd"><div class="rd-ic">🚢</div><div class="rd-n">DAY 4 · 4/20 일</div><div class="rd-d">호핑투어 + 귀국</div><div class="rd-c">스노클링·드론촬영<br>스냅사진<br>저녁 출국</div></div>
+      <div class="rd"><div class="rd-ic">🏠</div><div class="rd-n">DAY 5 · 4/21 월</div><div class="rd-d">인천 귀국</div><div class="rd-c">새벽 4:00 도착 🎉</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAYS -->
+<div class="dw"><div class="di">
+
+<!-- DAY 1 -->
+<div class="dc" id="day1">
+  <div class="dh">
+    <div class="dn"><div class="dl">Day</div><div class="dm">1</div><div class="dw2">THU</div></div>
+    <div class="dt"><div class="dd">2026년 4월 17일 (목)</div><div class="dc2">✈️ 인천 → 푸꾸옥 → 썬셋타운</div><div class="dth">드디어 출발! 저녁엔 베트남의 작은 유럽에서 🌅</div></div>
+  </div>
+  <div class="pr p3">
+    <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=500&q=70" alt="푸꾸옥">
+    <img src="https://images.unsplash.com/photo-1596386461350-326ccb383e9f?w=500&q=70" alt="풀빌라">
+    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=70" alt="선셋">
+  </div>
+  <div class="tlw">
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 5:00</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">인천 국제공항 집합</div>
+      <div class="tdesc">탑승 최소 2시간 전 도착. 비엣젯 항공 탑승구 확인!</div>
+      <div class="note">기내 수하물에 수영복·갈아입을 옷 미리 챙기기! 얼리체크인 전에도 수영 가능.</div>
+      <div class="lr"><a class="lb" href="https://m.blog.naver.com/mw58486/224149328934" target="_blank">비엣젯 항공 후기</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 7:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍱 아침 — 기내식 (사전 예약)</div>
+      <div class="mtag">🛫 기내식</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 8:25</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🛬 푸꾸옥 국제공항 도착</div>
+      <div class="tdesc">입국심사 → 수하물 수취 → 리조트 셔틀 탑승! 공항에서 유심 구매 권장.</div>
+      <div class="warn">그랩(Grab) 앱 미리 설치! 한국 카카오T 앱으로도 베트남에서 그랩 호출 가능해요.</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 10:30</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🚌 리조트 셔틀버스 탑승</div>
+      <div class="tdesc">뉴월드 리조트 무료 공항 셔틀 탑승 (체크인 72시간 전 사전 신청 필수). 약 25분 소요.</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 11:00</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🏨 뉴월드 푸꾸옥 리조트 도착</div>
+      <div class="tdesc">얼리체크인 가능 시 바로 입실! 불가 시 짐 맡기고 수영장·해변 먼저.</div>
+      <div class="note">체크인 즉시 키스오브더씨 티켓 수령 &amp; 얼굴 등록 필수! 미등록 시 공연 입장 불가. 2026년 뉴월드 투숙객 무료 (화요일 제외).</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 1:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 점심 — 리조트 식당 or 수영장 풀사이드</div>
+      <div class="mtag">🏨 리조트 내</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 3:00</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">체크인 &amp; 풀빌라 만끽! 🛁</div>
+      <div class="tdesc">드디어 프라이빗 풀빌라 입성. 잠시 휴식 후 저녁 썬셋타운 준비!</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 4:30</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🚌 썬월드 이동 셔틀 탑승 @로비 앞 정류장</div>
+      <div class="tdesc">매 1시간 단위 운행. <strong>2층 버스 탑승 강력 추천!</strong> 약 20분 소요.</div>
+      <div class="note">목적지는 '케이블카 정류장'! 케이블카 타고 섬 안으로 들어가는 구조.</div>
+      <div class="ab">
+        <h5>⭐ 선셋타운 — 베트남의 작은 유럽</h5>
+        <div class="ag">
+          <div class="ai"><div class="aii">🏛️</div><div class="ait"><strong>밀란 스트리트</strong><br>이탈리아 감성 유럽풍 거리. 저녁이 더 예쁨!</div></div>
+          <div class="ai"><div class="aii">⛲</div><div class="ait"><strong>태양신의 분수</strong><br>저녁 라이트업 화려. 무료 구경!</div></div>
+          <div class="ai"><div class="aii">💋</div><div class="ait"><strong>키스 브릿지</strong><br>일몰 1시간 전 방문 필수. <strong>저녁 8시 마감!</strong></div></div>
+          <div class="ai"><div class="aii">🎨</div><div class="ait"><strong>가우디 세라믹 도로</strong><br>컬러풀 타일 포토스팟. SNS 인기!</div></div>
+          <div class="ai"><div class="aii">🚠</div><div class="ait"><strong>콜로세움 케이블카</strong><br>선셋타운 진입. 탑승 자체도 즐거워요!</div></div>
+        </div>
+      </div>
+      <div class="lr">
+        <a class="lb" href="https://m.blog.naver.com/ssu_ily/223743725002" target="_blank">셔틀버스 타는법</a>
+        <a class="lb" href="https://m.blog.naver.com/travie2005/223720885712" target="_blank">썬셋타운 소개</a>
+        <a class="lb" href="https://n.news.naver.com/article/022/0004053034?sid=103" target="_blank">썬셋타운 뉴스기사</a>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 7:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 저녁 — 썬셋타운 내 식당</div>
+      <div class="mtag">🌅 썬셋타운</div>
+      <div class="cands">
+        <h5>🍴 저녁 식당 후보</h5>
+        <div class="cl">
+          <div class="ci"><div class="cn">1</div><div>
+            <div class="cname">힐튼 라페스타 (Hilton La Festa) — 뷔페</div>
+            <div class="cdesc">썬셋타운 내 힐튼 호텔 뷔페. 다양한 요리, 좋은 분위기. 가족 저녁 식사 강추!</div>
+            <div class="ctag">뷔페 · 분위기 맛집</div>
+            <a class="lb" style="display:inline-flex;margin-top:5px;" href="https://blog.naver.com/hyojingill/223941565512" target="_blank">후기 보기</a>
+          </div></div>
+          <div class="ci"><div class="cn">2</div><div>
+            <div class="cname">드래프트 비어 (Draft Beer)</div>
+            <div class="cdesc">썬셋타운 내 생맥주 &amp; 안주 전문. 시원한 맥주와 썬셋 분위기! 어른들 특히 좋아할 곳.</div>
+            <div class="ctag">비어바 · 안주</div>
+          </div></div>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:.76rem;color:#666;">그 외 참고 맛집 →</div>
+      <div class="lr">
+        <a class="lb" href="https://m.blog.naver.com/kssh5252/224131941758" target="_blank">빈산 해산물</a>
+        <a class="lb" href="https://m.blog.naver.com/tlstnals1010/223822941707" target="_blank">더갱스 선셋뷰</a>
+        <a class="lb" href="https://m.blog.naver.com/wonderer100/224129624004" target="_blank">껌자딘 가정식</a>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 9:00</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🎭 키스 오브 더 씨 공연 관람</div>
+      <div class="tdesc">푸꾸옥 대표 야간 쇼. 수상+불꽃+음악 복합 공연 약 30~40분. 뉴월드 투숙객 무료!</div>
+      <div class="note">화요일은 공연 없음! 날씨 나쁘면 취소될 수 있어요. 체크인 때 반드시 이용 날짜 지정 + 얼굴 등록.</div>
+      <div class="lr"><a class="lb" href="https://m.blog.naver.com/vq0314/223441360211" target="_blank">키스오브더씨 후기</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 10:00</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🚌 리조트 복귀 셔틀 탑승</div>
+      <div class="tdesc">공연 직후 엄청 붐빔! 상업 버기 먼저 타고 무료 셔틀 정류장으로 이동 후 탑승.</div>
+    </div></div>
+
+  </div>
+  <div class="tips">
+    <h4>📌 DAY 1 핵심 꿀팁</h4>
+    <div class="tgrid">
+      <div class="titem"><div class="tic">🎫</div><div class="ttx"><strong>체크인 즉시 얼굴 등록</strong><br>키스오브더씨 화요일 제외 무료. 미등록 시 입장 불가!</div></div>
+      <div class="titem"><div class="tic">💋</div><div class="ttx"><strong>키스 브릿지 타이밍</strong><br>일몰 1시간 전 방문. 저녁 8시 마감. 공연 전에 먼저!</div></div>
+      <div class="titem"><div class="tic">🚌</div><div class="ttx"><strong>2층 버스 탑승</strong><br>로비 앞 매 1시간 운행. 2층 자리 뷰가 달라요!</div></div>
+      <div class="titem"><div class="tic">🚿</div><div class="ttx"><strong>샤워기 필터 필수</strong><br>베트남 녹물 많음. 3일 쓰면 갈색으로 변해요!</div></div>
+    </div>
+  </div>
+  <div style="height:26px"></div>
+</div>
+
+<!-- DAY 2 -->
+<div class="dc" id="day2">
+  <div class="dh">
+    <div class="dn"><div class="dl">Day</div><div class="dm">2</div><div class="dw2">FRI</div></div>
+    <div class="dt"><div class="dd">2026년 4월 18일 (금)</div><div class="dc2">🦒 북부 원데이 투어</div><div class="dth">빈펄 사파리 + 주키퍼 체험 + 그랜드월드 + 분수쇼!</div></div>
+  </div>
+  <div class="pr p3">
+    <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=500&q=70" alt="사파리">
+    <img src="https://images.unsplash.com/photo-1551726091-5f6e8e3af5e4?w=500&q=70" alt="기린">
+    <img src="https://images.unsplash.com/photo-1532939163844-547f958e91b4?w=500&q=70" alt="그랜드월드">
+  </div>
+  <div class="tlw">
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 8:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍳 아침 — 리조트 조식 (The Bay Kitchen)</div>
+      <div class="tdesc">비빔밥이 특히 맛있다는 후기 다수! 든든하게 먹고 출발.</div>
+      <div class="mtag">🏨 리조트 조식</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 9:00</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🚗 빈펄 사파리 이동 : 택시 or 기사포함 렌트카 (북부, 약 1시간)</div>
+      <div class="tdesc">북부 방향. 이동 시간 긴 편이니 간식 챙기기!</div>
+      <div class="lr"><a class="lb" href="https://m.blog.naver.com/grow_sun/224157139298" target="_blank">사파리 꿀팁 + 주키퍼 블로그</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 10:30</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🦁 빈펄 사파리 관람 (380ha · 200종 · 4,000마리)</div>
+      <div class="ab">
+        <h5>🦒 주요 볼거리 &amp; 특징</h5>
+        <div class="ag">
+          <div class="ai"><div class="aii">🦒</div><div class="ait"><strong>기린 레스토랑 먹이주기</strong><br>개장 즉시 이동! 줄 빨리 길어짐. 직접 손으로 먹이기</div></div>
+          <div class="ai"><div class="aii">🚌</div><div class="ait"><strong>사파리 버스 투어</strong><br>철창 없는 버스로 호랑이·사자·코뿔소·얼룩말 근접 관람 (40~50분)</div></div>
+          <div class="ai"><div class="aii">🐘</div><div class="ait"><strong>코끼리 먹이주기</strong><br>코 앞에서 직접 먹이주기 체험!</div></div>
+          <div class="ai"><div class="aii">🐒</div><div class="ait"><strong>알락꼬리여우원숭이</strong><br>귀여운 여우원숭이 먹이주기</div></div>
+          <div class="ai"><div class="aii">🎭</div><div class="ait"><strong>애니멀 쇼</strong><br>오전 10:00~10:30 / 오후 14:00~14:30 (평일)</div></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 10:30</div></div><div class="tlc"><div class="td r"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🧑‍🔬 주키퍼 주니어 사육사 체험 — 단이 &amp; 휘 (약 1시간)</div>
+      <div class="tdesc">5~12세 어린이 사육사 체험! 동물 탐구·아기동물 집 청소·먹이주기. 어른들은 구경 &amp; 응원!</div>
+      <div class="warn"><strong>일일 10명 선착순. 당일 예약 절대 불가!</strong><br>예약 완료.</div>
+      <div class="lr"><a class="lb" href="https://m.blog.naver.com/grow_sun/224157139298" target="_blank">주키퍼 체험 상세 블로그</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 11:30</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🚌 트램버스로 동물원 자유 구경</div>
+      <div class="tdesc">사파리 단지 이동용 트램버스 이용. 넓으니 트램 적극 활용!</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 1:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 점심 — 사파리 내 식당 (입장권 포함)</div>
+      <div class="mtag">🦒 사파리 포함</div>
+      <div class="cands">
+        <h5>🍴 점심 식당 후보</h5>
+        <div class="cl">
+          <div class="ci"><div class="cn">1</div><div>
+            <div class="cname">🦒 Giraffe Restaurant (기린 레스토랑)</div>
+            <div class="cdesc">기린 바라보며 식사! 최고 인기 식당. 뷰 + 경험 모두 최고. 사진도 잘 나와요!</div>
+            <div class="ctag">인기 1위 · 뷰맛집</div>
+          </div></div>
+          <div class="ci"><div class="cn">2</div><div>
+            <div class="cname">🦩 Flamingo (플라밍고)</div>
+            <div class="cdesc">홍학 테마 레스토랑. 화려한 분위기에서 다양한 메뉴 제공.</div>
+            <div class="ctag">분위기 맛집</div>
+          </div></div>
+          <div class="ci"><div class="cn">3</div><div>
+            <div class="cname">🦏 Rhino (라이노)</div>
+            <div class="cdesc">코뿔소 근처 레스토랑. 넓고 쾌적. 베트남식 메뉴 중심.</div>
+            <div class="ctag">넓고 쾌적</div>
+          </div></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 3:00~</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🌆 그랜드월드 이동 &amp; 관광 (푸꾸옥의 베니스)</div>
+      <div class="tdesc">베니스 테마 복합 엔터 단지. 무료 입장! 5개 테마: 레전드스퀘어·상하이·베니스·인도친·마요르카</div>
+      <div class="ab">
+        <h5>🎠 그랜드월드 볼거리 &amp; 특징</h5>
+        <div class="ag">
+          <div class="ai"><div class="aii">⛵</div><div class="ait"><strong>수상택시 (곤돌라)</strong><br>일찍 마감! 도착하면 바로 탑승. 베니스 느낌 물씬!</div></div>
+          <div class="ai"><div class="aii">🛵</div><div class="ait"><strong>전동스쿠터 대여</strong><br>1시간 5만동(≈3,000원). 넓어서 필수!</div></div>
+          <div class="ai"><div class="aii">🧸</div><div class="ait"><strong>테디베어뮤지엄</strong><br>성인 약 12,000원. 아이들 포토존!</div></div>
+          <div class="ai"><div class="aii">🛒</div><div class="ait"><strong>다이소 재팬 (2층 규모)</strong><br>여행 중 소품 보충 가능!</div></div>
+        </div>
+      </div>
+      <div class="note">VINBUS 앱으로 무료 셔틀 이용 가능! 막차 시간 꼭 확인.</div>
+      <div class="lr"><a class="lb" href="https://blog.naver.com/pdmho92/224149434002" target="_blank">수상택시 후기</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 7:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 저녁 — 그랜드월드 내 식당</div>
+      <div class="mtag">🌆 그랜드월드</div>
+      <div class="cands">
+        <h5>🍴 저녁 식당 후보</h5>
+        <div class="cl">
+          <div class="ci"><div class="cn">1</div><div>
+            <div class="cname">껌냐 (Com Nha) — 베트남 가정식</div>
+            <div class="cdesc">그랜드월드 내 현지 가정식. 쌀국수·볶음밥·해산물. 가성비 좋고 현지 분위기 물씬!</div>
+            <div class="ctag">베트남 가정식 · 가성비</div>
+          </div></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 8:00</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🎭 틴호안쇼 — 베트남 전통 공연 (유료, 선택)</div>
+      <div class="tdesc">베트남 전통 민속 공연. 후기 매우 좋음. 사전 예약 권장!</div>
+      <div class="lr"><a class="lb" href="https://blog.naver.com/mee1202/223985230287" target="_blank">틴호안쇼 후기</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 9:00</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">☕ 시계탑 근처 카페 이동</div>
+      <div class="tdesc">분수쇼 전 자리 잡기. 에메랄드빛 수로 야경 감상!</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 9:30</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">⛲ 분수쇼 관람 (무료!) @시계탑 — 약 30분</div>
+      <div class="tdesc">400m 수로 + 레이저 + 음악. 베니스 테마로 화려함. 무료인데 퀄리티 최고!</div>
+      <div class="warn">분수쇼 후 귀환 버스 막차 시간 꼭 확인! 놓치면 그랩 타야 해요.</div>
+      <div class="lr"><a class="lb" href="https://blog.naver.com/k-traveler-/224194530766" target="_blank">그랜드월드 분수쇼 후기</a></div>
+    </div></div>
+
+  </div>
+  <div class="tips">
+    <h4>📌 DAY 2 핵심 꿀팁</h4>
+    <div class="tgrid">
+      <div class="titem"><div class="tic">🎫</div><div class="ttx"><strong>주키퍼 사전 예약 필수</strong><br>일일 10명 한정! 출발 최소 3일 전 예약</div></div>
+      <div class="titem"><div class="tic">🦒</div><div class="ttx"><strong>9시 개장 즉시 주구역으로</strong><br>기린 먹이주기 줄 빨리 길어져요!</div></div>
+      <div class="titem"><div class="tic">🚌</div><div class="ttx"><strong>버스 오른쪽 자리</strong><br>사파리 버스 오른쪽이 동물 더 잘 보여요!</div></div>
+      <div class="titem"><div class="tic">🛵</div><div class="ttx"><strong>그랜드월드 전동스쿠터</strong><br>1시간 5만동. 걷기엔 너무 넓어요!</div></div>
+    </div>
+  </div>
+  <div style="height:26px"></div>
+</div>
+
+<!-- DAY 3 -->
+<div class="dc" id="day3">
+  <div class="dh">
+    <div class="dn"><div class="dl">Day</div><div class="dm">3</div><div class="dw2">SAT</div></div>
+    <div class="dt"><div class="dd">2026년 4월 19일 (토)</div><div class="dc2">🏖️ 리조트 100% 즐기기</div><div class="dth">워터파크 · 수영 · 카약 · 마사지 — 완전한 힐링!</div></div>
+  </div>
+  <div class="pr p2">
+    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&q=70" alt="수영장">
+    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&q=70" alt="해변">
+  </div>
+  <div class="tlw">
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 8:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍳 아침 — 리조트 조식 (The Bay Kitchen)</div>
+      <div class="mtag">🏨 리조트 조식</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 9:00~</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🌊 뉴월드 워터파크 &amp; 켐비치 전용 해변</div>
+      <div class="ab">
+        <h5>🏖️ 리조트에서 즐길 것들</h5>
+        <div class="ag">
+          <div class="ai"><div class="aii">🏊</div><div class="ait"><strong>인피니티 풀 125m</strong><br>바다뷰. 오전 일찍이 한적. 06:00~18:00</div></div>
+          <div class="ai"><div class="aii">🛝</div><div class="ait"><strong>키즈 워터파크</strong><br>슬라이드+키즈풀. 단이·휘 하루 종일!</div></div>
+          <div class="ai"><div class="aii">🚣</div><div class="ait"><strong>무료 카약</strong><br>해변 무료 대여. 얕은 바다라 안전!</div></div>
+          <div class="ai"><div class="aii">🪁</div><div class="ait"><strong>연날리기</strong><br>해변 무료 대여. 바람 좋은 날 최고!</div></div>
+          <div class="ai"><div class="aii">🚲</div><div class="ait"><strong>자전거 무료 대여</strong><br>단지 경사 없어 라이딩 편함</div></div>
+          <div class="ai"><div class="aii">🔥</div><div class="ait"><strong>인빌라 바비큐</strong><br>24시간 전 사전 예약. 풀빌라 BBQ!</div></div>
+        </div>
+      </div>
+      <div class="lr">
+        <a class="lb" href="https://blog.naver.com/dlditgh999/224210026466" target="_blank">뉴월드 수영장 후기</a>
+        <a class="lb" href="https://blog.naver.com/tbtdvlpks/224155703153" target="_blank">키즈클럽 후기</a>
+        <a class="lb" href="https://blog.naver.com/kreamdoll/223802002355" target="_blank">부대시설 후기</a>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 1:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 점심 — 리조트 내 식당 or 배달</div>
+      <div class="mtag">🏨 리조트 내</div>
+      <div class="note">룸서비스 주문법: 객실 전화 0번 + 통화 → 3분 이내! 쌀국수 맛있다는 후기 다수.<br>Grab Food 앱으로 외부 음식 배달도 가능해요!</div>
+      <div class="lr">
+        <a class="lb" href="https://blog.naver.com/tourdesigner/224132538433" target="_blank">배달앱 사용법</a>
+        <a class="lb" href="https://blog.naver.com/jitea1234/223426495910" target="_blank">배달 후기</a>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 3:00~</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">💆 마사지 (픽업·드랍 서비스)</div>
+      <div class="tdesc">마사지 업체에서 리조트 픽업 → 시술 → 드랍. 60~90분 코스 추천!</div>
+      <div class="note">센스파 마사지 받으면 옆 식당 분짜 쿠폰 줌! 거의 무료로 밥 먹을 수 있어요 🍜</div>
+      <div class="lr">
+        <a class="lb" href="https://blog.naver.com/gora10dan/224135453357" target="_blank">도보거리 마사지 샵</a>
+        <a class="lb" href="https://blog.naver.com/teamtaste/223834198754" target="_blank">리조트 앞 마사지</a>
+      </div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 5:00~</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🛒 킹콩마트 쇼핑 (희망자만)</div>
+      <div class="tdesc">그랩으로 약 20분. 베트남 커피·캐슈넛·과자·소스·기념품. 가격 저렴!</div>
+      <div class="lr"><a class="lb" href="https://m.blog.naver.com/mw58486/224177954774" target="_blank">킹콩마트 쇼핑리스트</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 7:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 저녁 — 리조트 내 식당 or 배달</div>
+      <div class="mtag">🏨 리조트 내</div>
+    </div></div>
+
+  </div>
+  <div class="tips">
+    <h4>📌 DAY 3 핵심 꿀팁</h4>
+    <div class="tgrid">
+      <div class="titem"><div class="tic">🚣</div><div class="ttx"><strong>카약·연날리기 무료</strong><br>해변에서 무료 대여. 온 가족 액티비티!</div></div>
+      <div class="titem"><div class="tic">🛺</div><div class="ttx"><strong>버기 호출법</strong><br>객실 전화 0번 → 3분 내 도착!</div></div>
+      <div class="titem"><div class="tic">🍱</div><div class="ttx"><strong>룸서비스 + Grab 배달</strong><br>전화 0번 룸서비스. Grab Food 배달도!</div></div>
+      <div class="titem"><div class="tic">🏊</div><div class="ttx"><strong>수영장 오전이 최고</strong><br>06:00~. 오전 일찍이 한적하고 맑아요!</div></div>
+    </div>
+  </div>
+  <div style="height:26px"></div>
+</div>
+
+<!-- DAY 4 -->
+<div class="dc" id="day4">
+  <div class="dh">
+    <div class="dn"><div class="dl">Day</div><div class="dm">4</div><div class="dw2">SUN</div></div>
+    <div class="dt"><div class="dd">2026년 4월 20일 (일)</div><div class="dc2">🚢 호핑투어 + 출국</div><div class="dth">에메랄드 바다 드론 촬영 &amp; 스노클링 후 귀국!</div></div>
+  </div>
+  <div class="pr p2">
+    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&q=70" alt="스노클링">
+    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700&q=70" alt="에메랄드바다">
+  </div>
+  <div class="tlw">
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 7:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍳 아침 — 리조트 조식</div>
+      <div class="mtag">🏨 리조트 조식</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오전 8:30</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">⛵ 시그니처 스노클링 호핑투어 — A코스 (리조트 픽업)</div>
+      <div class="tdesc"><strong>[스냅촬영+스노클링] 코코넛 트레블 푸꾸옥 시그니처 투어 (A코스)</strong><br>평점 4.1 · 약 7시간 30분 · 49,200원~ · 즉시확정</div>
+      <div class="ab">
+        <h5>✅ A코스 포함 사항 &amp; 순서</h5>
+        <div class="ag">
+          <div class="ai"><div class="aii">🚐</div><div class="ait"><strong>숙소 픽업/샌딩</strong><br>리조트 픽업 → 귀환 후 드랍<br><span style="color:#e8735a;font-size:.7rem;">※ 북부 픽업 +20USD 추가</span></div></div>
+          <div class="ai"><div class="aii">🚤</div><div class="ait"><strong>최신형 스피드보트</strong><br>기름냄새 NO · 배멀미 DOWN</div></div>
+          <div class="ai"><div class="aii">🍤</div><div class="ait"><strong>한국인 입맛 맞춤 점심</strong><br>새우·조개 해산물 8코스</div></div>
+          <div class="ai"><div class="aii">🤿</div><div class="ait"><strong>스노클링 장비 대여</strong><br>안 챙겨도 OK! 약 1시간 진행</div></div>
+          <div class="ai"><div class="aii">📸</div><div class="ait"><strong>DSLR 스냅촬영</strong><br>전문 카메라 인생사진!</div></div>
+          <div class="ai"><div class="aii">🚁</div><div class="ait"><strong>드론 공중촬영</strong><br>에메랄드 바다 위 항공샷!</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:.78rem;color:#555;background:#f0faf8;padding:9px 11px;border-radius:8px;line-height:1.8;">
+          📍 <strong>A코스 순서:</strong> 숙소 픽업 → 코랄파크 씨워킹(옵션) → 패들보드 스냅촬영 → 메이룽섬 점심 → 킴코이/로이섬 스노클링(1시간) → 호텔 샌딩
+        </div>
+      </div>
+      <div class="warn">오후 8:35 출국 → <strong>공항 6:30 도착 필수</strong> → 투어 5:30 귀환 확인!<br>북부 리조트 픽업 시 추가 20USD 발생.</div>
+      <div class="lr"><a class="lb" href="https://experiences.myrealtrip.com/products/3842681" target="_blank">호핑투어 예약 (마이리얼트립)</a></div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 1:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🐟 점심 — 투어 포함 (해산물 현지식)</div>
+      <div class="mtag">🚢 투어 포함</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 5:30</div></div><div class="tlc"><div class="td"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🏨 리조트 도착 &amp; 체크아웃</div>
+      <div class="tdesc">짐 챙기고 공항으로! 레이트 체크아웃은 사전 요청 (별도 비용).</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 6:30</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">✈️ 공항 도착 &amp; 출국 체크인</div>
+      <div class="tdesc">출국 수속 · 보안 검색 · 면세점 마지막 쇼핑!</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 7:00</div></div><div class="tlc"><div class="td mf"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🍽 저녁 — 공항 내 식당 or 기내식</div>
+      <div class="mtag">✈️ 공항 or 기내식</div>
+    </div></div>
+
+    <div class="tr"><div class="ttc"><div class="tt">오후 8:35</div></div><div class="tlc"><div class="td f"></div><div class="tvl"></div></div><div class="tc">
+      <div class="tit">🛫 푸꾸옥 출발 → 인천 귀국!</div>
+      <div class="tdesc">아쉬운 작별... 류을분 여사님, 생신 여행 정말 감사했습니다! 🎂🌴</div>
+    </div></div>
+
+  </div>
+  <div class="tips">
+    <h4>📌 DAY 4 핵심 꿀팁</h4>
+    <div class="tgrid">
+      <div class="titem"><div class="tic">⏰</div><div class="ttx"><strong>출국 역산 타임라인</strong><br>8:35 출발 → 6:30 공항 → 5:30 귀환. 북부 픽업 +20USD 확인!</div></div>
+      <div class="titem"><div class="tic">🚁</div><div class="ttx"><strong>드론 공중촬영 포함</strong><br>에메랄드 바다 위 항공샷! 자세 디렉팅도 해줌</div></div>
+      <div class="titem"><div class="tic">🤿</div><div class="ttx"><strong>스노클링 장비 포함</strong><br>무거운 장비 안 챙겨도 돼요!</div></div>
+      <div class="titem"><div class="tic">🛍️</div><div class="ttx"><strong>마지막 면세점 쇼핑</strong><br>킹콩마트 못 갔다면 공항 면세점!</div></div>
+    </div>
+  </div>
+  <div style="height:26px"></div>
+</div>
+
+</div></div><!-- end days -->
+
+<!-- RESORT SECTION -->
+<div class="fsec white" id="resort">
+  <div class="inn">
+    <div class="ey">New World Phu Quoc Resort</div>
+    <div class="ti">🏨 뉴월드 리조트 완벽 가이드</div>
+    <div class="rb" style="margin:0 0 20px;">
+      <h4>🌴 뉴월드 푸꾸옥 리조트 — 실제 투숙객 후기 기반</h4>
+      <div style="font-size:.77rem;color:rgba(255,255,255,.65);margin-bottom:4px;">⭐⭐⭐⭐⭐ &nbsp;켐비치(세계 100대 해변) · 전 객실 풀빌라 · 공항 약 20~25분</div>
+      <div class="rgrd">
+        <div class="rf"><div class="rfi">🏊</div><div class="rft"><strong>인피니티 풀 125m</strong><br>바다 전망. 오전 일찍이 한적. 06:00~18:00</div></div>
+        <div class="rf"><div class="rfi">🛝</div><div class="rft"><strong>키즈 워터파크</strong><br>워터슬라이드+키즈풀. 아이들 하루 종일!</div></div>
+        <div class="rf"><div class="rfi">🏖️</div><div class="rft"><strong>켐비치 전용 해변</strong><br>세계 100대 해변! 얕고 맑은 에메랄드 바다</div></div>
+        <div class="rf"><div class="rfi">🚲</div><div class="rft"><strong>자전거 무료 대여</strong><br>리조트 단지 경사 없어 편함</div></div>
+        <div class="rf"><div class="rfi">🛺</div><div class="rft"><strong>리조트 버기 서비스</strong><br>전화 0번 → 3분 이내 도착!</div></div>
+        <div class="rf"><div class="rfi">🍳</div><div class="rft"><strong>조식 The Bay Kitchen</strong><br>비빔밥·다양한 메뉴. 평이 매우 좋음!</div></div>
+        <div class="rf"><div class="rfi">💆</div><div class="rft"><strong>리조트 스파</strong><br>타 리조트보다 큰 규모. 건식/스팀 사우나</div></div>
+        <div class="rf"><div class="rfi">🔥</div><div class="rft"><strong>인빌라 바비큐</strong><br>24시간 전 예약. 해산물·고기 BBQ!</div></div>
+      </div>
+      <div class="rev">리조트가 너무 넓어서 항상 버기를 불렀는데 5분 이내 도착! 조식 비빔밥이 한국보다 더 맛있었어요 😂 부모님 두 분, 우리 가족 함께 숙박했는데 아이들 놀기 너무 좋았어요. 대가족 여행 완전 추천!</div>
+      <div class="rev">수영장 물 깨끗하고 키즈 워터파크도 있어 아이들과 하루 종일 놀기 딱 좋았어요. 키스오브더씨 무료로 주고 가격 대비 최고의 풀빌라!</div>
+      <div style="margin-top:10px;font-size:.74rem;color:rgba(255,255,255,.5);">⚠️ 베트남 수돗물 녹물 주의 → 샤워기 필터 필수! | 도마뱀·개미 등 자연환경 (방 내부는 괜찮음)</div>
+    </div>
+    <div class="lr" style="margin-top:0;">
+      <a class="lb" href="https://blog.naver.com/csn324/224199971775" target="_blank">뉴월드 리조트 소개 블로그</a>
+      <a class="lb" href="https://blog.naver.com/dlditgh999/224210026466" target="_blank">수영장 후기</a>
+      <a class="lb" href="https://blog.naver.com/wou1103/224160487285" target="_blank">조식 후기</a>
+      <a class="lb" href="https://blog.naver.com/tbtdvlpks/224155703153" target="_blank">키즈클럽 후기</a>
+      <a class="lb" href="https://blog.naver.com/kreamdoll/223802002355" target="_blank">부대시설 후기</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOD -->
+<div class="fsec sand" id="food">
+  <div class="inn">
+    <div class="ey">Restaurants & Food</div>
+    <div class="ti">🍽 전체 맛집 모음</div>
+    <div class="fg">
+      <div class="fc"><div class="fim"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=70" alt="뷔페"></div><div class="fi"><div class="fd">DAY1 · 썬셋타운</div><div class="fn">힐튼 라페스타 뷔페</div><div class="fdesc">다양한 요리 + 좋은 분위기. 가족 저녁 강추!</div><a class="lb" style="display:inline-flex;margin-top:7px;" href="https://blog.naver.com/hyojingill/223941565512" target="_blank">후기</a></div></div>
+      <div class="fc"><div class="fim"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=70" alt="비어바"></div><div class="fi"><div class="fd">DAY1 · 썬셋타운</div><div class="fn">드래프트 비어 (Draft Beer)</div><div class="fdesc">생맥주 &amp; 안주. 썬셋 분위기! 어른들 최애.</div></div></div>
+      <div class="fc"><div class="fim"><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=70" alt="가정식"></div><div class="fi"><div class="fd">DAY1 · 썬셋타운 참고</div><div class="fn">빈산 · 더갱스 · 껌자딘</div><div class="fdesc">빈산(해산물) · 더갱스(선셋뷰) · 껌자딘(가정식)</div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;"><a class="lb" href="https://m.blog.naver.com/kssh5252/224131941758" target="_blank">빈산</a><a class="lb" href="https://m.blog.naver.com/tlstnals1010/223822941707" target="_blank">더갱스</a><a class="lb" href="https://m.blog.naver.com/wonderer100/224129624004" target="_blank">껌자딘</a></div></div></div>
+      <div class="fc"><div class="fim"><img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=400&q=70" alt="기린식당"></div><div class="fi"><div class="fd">DAY2 · 빈펄 사파리</div><div class="fn">기린 레스토랑 (Giraffe)</div><div class="fdesc">기린 보며 식사! 사파리 입장권 포함. 꼭 가볼 것!</div></div></div>
+      <div class="fc"><div class="fim"><img src="https://images.unsplash.com/photo-1532939163844-547f958e91b4?w=400&q=70" alt="그랜드월드"></div><div class="fi"><div class="fd">DAY2 · 그랜드월드</div><div class="fn">껌냐 (Com Nha)</div><div class="fdesc">그랜드월드 내 베트남 현지 가정식. 가성비!</div></div></div>
+      <div class="fc"><div class="fim"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=70" alt="리조트"></div><div class="fi"><div class="fd">DAY3 · 리조트</div><div class="fn">룸서비스 + Grab Food 배달</div><div class="fdesc">전화 0번 룸서비스(쌀국수!) + Grab Food 외부 배달!</div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;"><a class="lb" href="https://blog.naver.com/tourdesigner/224132538433" target="_blank">배달앱 사용법</a><a class="lb" href="https://blog.naver.com/jitea1234/223426495910" target="_blank">배달 후기</a></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSPORT -->
+<div class="fsec dark" id="transport">
+  <div class="inn">
+    <div class="ey" style="color:var(--teal-light)">Transportation & Delivery</div>
+    <div class="ti" style="color:#fff">🚗 이동수단 &amp; 배달 완벽 가이드</div>
+    <div class="trgrid">
+      <div class="trc"><div class="trci">📱</div><div class="trcn">그랩 (Grab) — 강력 추천!</div><div class="trcd">동남아의 카카오T. 앱에서 요금 미리 확인. 바가지 없고 안전!</div><div class="trct">💡 한국 카카오T 앱으로 베트남에서 그랩 호출 가능! '차량 호출' → 그랩 자동 전환</div><div class="trct">⚠️ 공항 주변 드라이버 적을 수 있음. 잠깐 기다릴 수도!</div></div>
+      <div class="trc"><div class="trci">🚕</div><div class="trcn">현지 택시</div><div class="trcd">그랩 없을 때 대안. 마이린(녹색)·비나선(흰색) 브랜드 추천.</div><div class="trct">💡 미터기 뒤 세 자리 생략! 10,000동 = 10으로 표시</div><div class="trct">⚠️ 잔돈 안 돌려주는 경우 많음. 그랩이 훨씬 편해요</div></div>
+      <div class="trc"><div class="trci">🚌</div><div class="trcn">VinBus 무료 셔틀</div><div class="trcd">그랜드월드·사파리 방면 무료. VinBus 앱 다운로드!</div><div class="trct">💡 USB 충전포트 있음! 이동하면서 충전 가능</div><div class="trct">💡 막차 시간 꼭 확인. 분수쇼 후 놓치지 않게!</div></div>
+      <div class="trc"><div class="trci">🚌</div><div class="trcn">리조트 셔틀 (썬셋타운)</div><div class="trcd">뉴월드 로비 앞. 매 1시간 단위 운행. 무료!</div><div class="trct">💡 2층 버스 자리 뷰가 완전히 달라요!</div><div class="trct">💡 공연 직후 붐빔 → 버기로 먼저 이동 후 탑승</div></div>
+      <div class="trc"><div class="trci">🛺</div><div class="trcn">리조트 내 버기</div><div class="trcd">뉴월드 리조트 내 이동용. 리조트가 넓어서 필수!</div><div class="trct">💡 객실 전화 0번 + 통화 → 3분 이내 도착</div></div>
+      <div class="trc"><div class="trci">🍜</div><div class="trcn">Grab Food 음식 배달</div><div class="trcd">그랩 앱 내 Grab Food로 리조트 내 배달 가능!</div><div class="trct">💡 배달의 민족과 사용법 비슷. 쌀국수·반미 저렴하게!</div><div class="lr" style="margin-top:8px;"><a class="lb" href="https://blog.naver.com/tourdesigner/224132538433" target="_blank">배달앱 사용법</a></div></div>
+    </div>
+    <div style="margin-top:24px;background:rgba(255,255,255,.06);border-radius:13px;padding:18px 20px;">
+      <h4 style="color:var(--teal-light);font-size:.76rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">💰 그랩 참고 요금 (변동 가능)</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+        <div style="font-size:.76rem;color:rgba(255,255,255,.72);">공항 → 뉴월드 리조트: <strong style="color:#fff;">약 150,000~200,000동</strong></div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.72);">리조트 → 킹콩마트: <strong style="color:#fff;">약 80,000~120,000동</strong></div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.72);">리조트 → 즈엉동 시내: <strong style="color:#fff;">약 100,000~150,000동</strong></div>
+        <div style="font-size:.76rem;color:rgba(255,255,255,.72);">1,000동 ≈ <strong style="color:#fff;">약 55원</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="fsec dark" id="checklist">
+  <div class="inn">
+    <div class="wb">
+      <h4>🌤️ 4월 푸꾸옥 날씨 &amp; 동선 꿀팁</h4>
+      <div class="wbd">
+        4월은 건기 막바지. 맑고 더운 날씨 대부분. 평균 <strong>28~34°C</strong>. 오후에 짧은 스콜(소나기) 올 수 있어요.<br><br>
+        🌅 <strong>오전 야외활동 우선</strong> — 사파리·워터파크는 오전에! 한낮은 수영·실내 휴식<br>
+        🌆 <strong>저녁 관광 적극 활용</strong> — 썬셋타운·그랜드월드는 저녁이 더 예쁨<br>
+        🌂 <strong>소나기 대비</strong> — 접이식 우산 하나 챙기기. 후딱 내리고 금방 갬
+      </div>
+    </div>
+    <div class="ey" style="color:var(--teal-light)">Pre-trip Checklist</div>
+    <div class="ti" style="color:#fff;margin-bottom:0">✅ 출발 전 체크리스트</div>
+    <div class="ccols">
+      <div class="ccol"><h4>🎫 사전 예약 필수</h4><ul>
+        <li>주키퍼 체험 (일일 10명!)</li>
+        <li>호핑투어 (마이리얼트립)</li>
+        <li>리조트 공항 셔틀 (72시간 전)</li>
+        <li>마사지 업체 예약</li>
+        <li>틴호안쇼 (원하는 경우)</li>
+        <li>인빌라 바비큐 (24시간 전)</li>
+      </ul></div>
+      <div class="ccol"><h4>📋 여행 서류</h4><ul>
+        <li>여권 (유효기간 6개월+)</li>
+        <li>항공권 e-티켓</li>
+        <li>리조트 예약 확인서</li>
+        <li>여행자 보험 가입</li>
+        <li>현지 유심 or 로밍</li>
+        <li>베트남 동 환전</li>
+      </ul></div>
+      <div class="ccol"><h4>📱 필수 앱 설치</h4><ul>
+        <li>그랩 or 카카오T</li>
+        <li>VinBus (무료 셔틀)</li>
+        <li>Grab Food (음식 배달)</li>
+        <li>Google 번역 (오프라인)</li>
+        <li>구글 지도 (오프라인)</li>
+        <li>마이리얼트립</li>
+      </ul></div>
+      <div class="ccol"><h4>👙 4월 날씨 맞춤 짐</h4><ul>
+        <li>수영복 2~3벌 (기내 수하물!)</li>
+        <li>선크림 SPF50+ 여러 개</li>
+        <li>래쉬가드 (자외선 강함!)</li>
+        <li>모자 + 선글라스</li>
+        <li>샤워기 필터 (녹물 방지!)</li>
+        <li>얇은 긴팔 (냉방 대비)</li>
+        <li>접이식 우산 (스콜 대비)</li>
+        <li>방수 파우치 (호핑투어)</li>
+      </ul></div>
+      <div class="ccol"><h4>💊 상비약 &amp; 위생</h4><ul>
+        <li>지사제 (물갈이 대비)</li>
+        <li>소화제</li>
+        <li>진통제·해열제</li>
+        <li>모기 기피제</li>
+        <li>밴드·소독약</li>
+        <li>멀미약 (호핑투어)</li>
+      </ul></div>
+      <div class="ccol"><h4>🎁 쇼핑 추천 목록</h4><ul>
+        <li>G7 커피 / 위즐 커피</li>
+        <li>캐슈넛 (킹콩마트)</li>
+        <li>베트남 코코넛 과자</li>
+        <li>피쉬소스</li>
+        <li>라탄 소품·가방</li>
+        <li>쌀국수 라면</li>
+        <li>진주 제품 (푸꾸옥 특산!)</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  🎂 류을분 여사 생신기념 푸꾸옥 여행 · 2026년 4월 17일~21일 · 온 가족이 함께 🌴
+</footer>
+</body>
+</html>
